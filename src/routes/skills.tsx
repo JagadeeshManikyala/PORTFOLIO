@@ -1,0 +1,7 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { NextPage, PageIntro, Reveal } from "@/components/portfolio";
+import { skills } from "@/lib/portfolio";
+
+export const Route = createFileRoute("/skills")({ head: () => ({ meta: [{ title: "Skills — Nityaranjan Nayak" }, { name: "description", content: "Nityaranjan Nayak's technical toolkit: Java, Spring Boot, React Native, TypeScript, Oracle SQL, REST APIs, Expo, and more." }, { property: "og:title", content: "Skills — Nityaranjan Nayak" }, { property: "og:description", content: "Tools and technologies across full-stack and mobile development." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Skills });
+
+function Skills() { return <><PageIntro index="04" eyebrow="THE TOOLKIT" title="Skills & tools" lead="The technologies, practices, and platforms I use to move ideas from the first sketch to the finished product." /><section className="wrap skills-list">{skills.map((group, i) => <Reveal key={group.title} delay={i * 60} className="skill-group"><div className="skill-title"><span className="small-label">{group.number} / THE TOOLKIT</span><h2>{group.title}</h2></div><div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div></Reveal>)}</section><NextPage to="/education" label="05" title="Education" /></>; }
