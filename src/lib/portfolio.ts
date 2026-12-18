@@ -1,11 +1,9 @@
 export const person = {
-  name: "Nityaranjan Nayak",
-  email: "nityanayak7220@gmail.com",
-  phone: "+91-9827975789",
-  github: "https://github.com/nityanayak",
-  linkedin: "https://www.linkedin.com/in/nityaranjan-nayak/",
-  instagram: "https://www.instagram.com/nitya_nayak_02/",
-  facebook: "https://www.facebook.com/nityaranjan.nayak.96",
+  name: "JAGADEESH YADAV",
+  email: "manikyalajagadeesh@gmail.com",
+  phone: "+91-7659955053",
+  github: "https://github.com/JagadeeshManikyala",
+  linkedin: "https://www.linkedin.com/in/manikyalajagadeesh",
   portfolio: "https://nityaranjannayak-portfolio.netlify.app",
 };
 
@@ -13,6 +11,7 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Experience", href: "/experience" },
+  { label: "My Work", href: "/my-work" },
   { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
   { label: "Education", href: "/education" },
@@ -22,12 +21,14 @@ export const navigation = [
 export interface WorkItem {
   readonly number: string;
   readonly name: string;
+  readonly subtitle?: string;
   readonly category: string;
   readonly period: string;
   readonly company?: string;
   readonly companyUrl?: string;
   readonly playstoreUrl?: string;
   readonly description: string;
+  readonly metrics?: readonly { readonly label: string; readonly value: string }[];
   readonly highlights: readonly string[];
   readonly stack: readonly string[];
   readonly symbol: string;
@@ -38,48 +39,61 @@ export interface WorkItem {
 export const work: readonly WorkItem[] = [
   {
     number: "01",
-    name: "VORN HR",
-    category: "HR Management · Mobile Application",
-    period: "October 2026 — Present",
-    company: "Abhivorn Technologies Pvt Ltd",
-    companyUrl: "https://www.abhivorn.com/",
-    playstoreUrl: "https://play.google.com/store/apps/details?id=com.abhivorn.vornhr",
+    name: "VORQARD",
+    subtitle: "Unified Multi-Tenant Healthcare Operating System & AI Voice SDK",
+    category: "Healthcare SaaS · Full-Stack · Mobile · Agentic AI",
+    period: "End-to-End Product Engineering",
     description:
-      "A production cross-platform HR Management mobile application built for modern enterprises, bringing attendance, leave management, payroll, dashboards, and role-based access together into a cohesive mobile experience.",
+      "A comprehensive multi-tenant healthcare technology ecosystem digitally connecting hospitals, independent clinics, pharmacies, diagnostic laboratories, doctors, and patients across 6 applications, 10+ user roles, and a standalone AI Voice SDK—combining QR-first patient identity, digital health records, and multilingual conversational AI.",
+    metrics: [
+      { label: "Applications", value: "6" },
+      { label: "User Roles", value: "10+" },
+      { label: "Database Models", value: "36" },
+      { label: "API Router Modules", value: "55+" },
+      { label: "Standalone AI SDK", value: "1" },
+      { label: "Product Domains", value: "6" },
+    ],
     highlights: [
-      "Developed a cross-platform HR Management mobile application with modules for Attendance, Leave, Payroll, Dashboard, Employee Management, and Role-Based Access Control (RBAC).",
-      "Implemented GPS attendance tracking, geofencing, background location services, and push notifications using Expo Location and Expo TaskManager.",
-      "Engineered biometric authentication (Face ID / Fingerprint) via Expo LocalAuthentication to prevent buddy punching and validate genuine on-premise employee check-ins.",
-      "Integrated REST APIs using Axios with JWT authentication, secure session handling, and real-time data synchronization.",
-      "Built multi-level approval workflows for managers to review, accept, or reject leave requests, shift swaps, and expense reimbursements with instant push alerts.",
-      "Implemented dynamic salary slip viewer and automated PDF generation/downloading using Expo FileSystem and Expo Sharing, allowing employees to access tax and pay breakdowns.",
-      "Configured offline-first attendance logging using AsyncStorage/SQLite to queue check-in timestamps locally during poor connectivity and auto-sync once online.",
-      "Built responsive UI using TypeScript, reusable components, dark/light themes, animations, and managed Android releases using Expo EAS Build.",
+      "Hospital Management System: Engineered a complete hospital OS covering revenue/operational analytics, doctor scheduling, bed occupancy & admissions, RBAC with audit logs, SaaS subscriptions, clinical consultation & nurse ward/vitals tracking, medication administration, UHID registration & queues, and hospital pharmacy & lab workflows.",
+      "Independent Business SaaS Portals: Built standalone portals for Independent Pharmacies (POS, GST-compliant retail & wholesale billing, retailer ledgers, supplier POs, returns, AI-assisted invoice PDF extraction), Independent Labs (test catalogs, sample collection, result entry, customizable PDF report templates), and Independent Clinics (services, slot scheduling, campaigns, percentage coupons, payment gateway config).",
+      "VORQARD Patient App (React Native): Developed a unified mobile experience with Master QR-based patient identity, digital medical records & lab reports, provider discovery (doctors, hospitals, clinics, pharmacies, labs), appointment booking, AI-assisted prescription scanning, health reminders, family access, emergency SOS with live location sharing, and an integrated AI health assistant.",
+      "VORQARD Doctor App (React Native): Built dual workflows for Hospital and Independent Doctors featuring clinical consultation dashboards, SOAP documentation, patient QR lookup & medical history, vitals, prescriptions, lab orders & attachments, availability management, ABDM verification, wallet & payout workflows, and doctor analytics.",
+      "ArogyaMitra AI SDK: Designed and built a standalone, embeddable React Native AI SDK supporting conversational healthcare assistance, vision-based medical report & document understanding, RAG knowledge retrieval, AI-guided doctor/lab discovery, conversational booking, and real-time multilingual voice AI via LiveKit, Sarvam AI STT/TTS, Silero VAD, and guardrail-protected tool execution.",
+      "Platform Administration & Growth Ecosystem: Delivered the SuperAdmin Console (tenant onboarding, service packages, coupons, payouts, audits), a Next.js SEO-enabled Healthcare Discovery Portal, a 4-step Doctor Registration Application, and core auth, role, onboarding, analytics, security, support, and subscription services.",
+      "Multi-Tenant Data Isolation & Architecture: Enforced strict tenant boundaries via JWT organization identification, tenant-aware middleware, organization-scoped PostgreSQL queries with SQLAlchemy & Alembic, tenant-specific UHID uniqueness, and Swagger/OpenAPI-documented FastAPI routers.",
+      "End-to-End Ownership: Independently worked across the full engineering lifecycle—product architecture, database design, FastAPI backend, React/Next.js web apps, React Native mobile apps, AI & voice agents, standalone SDK implementation, testing, and Docker deployment preparation.",
     ],
     stack: [
-      "React Native",
-      "Expo SDK 54",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+      "React",
+      "Next.js",
       "TypeScript",
-      "React Navigation",
-      "Redux Toolkit",
-      "Axios",
-      "Expo FileSystem",
-      "Expo Location",
-      "Expo TaskManager",
-      "Expo LocalAuthentication",
-      "Expo EAS Build",
-      "AsyncStorage",
-      "SQLite",
+      "React Native",
+      "JWT / RBAC",
+      "Gemini",
+      "Groq",
+      "Agentic AI",
+      "RAG & Vision AI",
+      "LiveKit",
+      "Sarvam AI",
+      "Silero VAD",
+      "Recharts",
+      "Docker",
+      "Swagger / OpenAPI",
     ],
-    symbol: "↗",
+    symbol: "◈",
     tone: "blue",
-    type: "experience",
+    type: "project",
   },
   {
     number: "02",
     name: "Well Wisher",
     category: "Healthcare Caretaker Booking Platform",
-    period: "October 2026 — Present",
+    period: "May 2026 — Present",
     company: "Abhivorn Technologies Pvt Ltd",
     companyUrl: "https://www.abhivorn.com/",
     playstoreUrl: "https://play.google.com/store/apps/details?id=com.wellwisher.userapp",
@@ -115,7 +129,7 @@ export const work: readonly WorkItem[] = [
     number: "03",
     name: "Limovi",
     category: "Augmont & Digital Gold Platform",
-    period: "October 2026 — Present",
+    period: "May 2026 — Present",
     company: "Abhivorn Technologies Pvt Ltd",
     companyUrl: "https://www.abhivorn.com/",
     description:
@@ -218,11 +232,11 @@ export const experienceInfo = {
   company: "Abhivorn Technologies Pvt Ltd",
   companyUrl: "https://www.abhivorn.com/",
   role: "Software Engineer",
-  period: "October 2026 — Present",
-  internshipPeriod: "13/04/2026 — 13/10/2026 (6 Months)",
-  internshipRole: "React Native Developer Intern",
+  period: "May 2026 — Present",
+  internshipPeriod: "Jan 2026 — April 2026 (4 Months)",
+  internshipRole: "IT-Intern",
   location: "Hyderabad, Telangana",
-  certificateUrl: "/NITYARANJAN_NAYAK_INTERN_CERTIFICATE.pdf",
+  certificateUrl: "",
 };
 
 export const skills = [

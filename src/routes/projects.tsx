@@ -9,7 +9,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Explore VORN HR, Well Wisher, Limovi, Hospital Management System, and EchoMate — mobile, full-stack, and real-time projects engineered by Nityaranjan Nayak.",
+          "Explore VORQARD, Well Wisher, Limovi, Hospital Management System, and EchoMate — healthcare SaaS, AI, mobile, full-stack, and real-time projects.",
       },
       { property: "og:title", content: "Projects — Nityaranjan Nayak" },
       {
@@ -57,6 +57,7 @@ function Projects() {
                   {item.category.toUpperCase()} / {item.number}
                 </span>
                 <h2>{item.name}</h2>
+                {item.subtitle && <p className="project-subtitle">{item.subtitle}</p>}
 
                 {item.playstoreUrl && (
                   <div>
@@ -75,6 +76,16 @@ function Projects() {
 
               <div className="project-body">
                 <p>{item.description}</p>
+                {item.metrics && item.metrics.length > 0 && (
+                  <div className="project-metrics" aria-label="Project scale">
+                    {item.metrics.map((metric) => (
+                      <div key={metric.label} className="project-metric-card">
+                        <strong>{metric.value}</strong>
+                        <span>{metric.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="project-info-rule" />
                 <h3>WHAT I BUILT</h3>
                 <ul>

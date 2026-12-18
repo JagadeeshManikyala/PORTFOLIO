@@ -1,9 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Facebook, Github, Linkedin, Instagram, Mail, Menu, Moon, MoreHorizontal, Sun, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Github, Home, Linkedin, Mail, Menu, Moon, MoreHorizontal, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { navigation, person } from "@/lib/portfolio";
-export const portrait = "/nityaranjan-portrait.jpeg";
+export const portrait = "/Jagadeesh.png";
+export const heroPortrait = "/Jagadeesh-cutout.png";
 export const resume = "/Nityaranjan_Nayak.pdf";
 export const internCertificate = "/NITYARANJAN_NAYAK_INTERN_CERTIFICATE.pdf";
 
@@ -34,6 +35,15 @@ function getStoredTheme() {
   return window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light";
 }
 
+const headerTabs = [
+  { label: "Home", to: "/" },
+  { label: "Experience", to: "/experience" },
+  { label: "Projects", to: "/projects" },
+  { label: "My Work", to: "/my-work" },
+  { label: "Skills", to: "/skills" },
+  { label: "About", to: "/about" },
+] as const;
+
 export function PortfolioShell({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState("light");
   const [open, setOpen] = useState(false);
@@ -49,20 +59,38 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  return <div className="site-shell">
-    <header className="site-header">
-      <Link to="/" className="brand" aria-label="Nityaranjan Nayak, home"><span className="brand-mark">N<span>.</span></span><span className="brand-copy">NITYARANJAN<br />NAYAK</span></Link>
-      <div className="header-center"><span className="status-pulse" /> AVAILABLE FOR OPPORTUNITIES <span className="header-location">· INDIA</span></div>
-      <div className="header-actions">
-        <Button variant="ghost" size="icon" className="header-icon" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Light mode" : "Dark mode"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun /> : <Moon />}</Button>
-        <Button variant="ghost" size="icon" className="header-icon menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} title="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <MoreHorizontal />}</Button>
+  const isDarkBanner = pathname === "/";
+
+  return <div className={`site-shell ${isDarkBanner ? "site-shell-home" : ""}`}>
+    <header className={`site-header ${isDarkBanner ? "site-header-home" : ""}`}>
+      <Link to="/" className="brand" aria-label="Jagadeesh Yadav, home"><span className="brand-mark">Jagadeesh Yadav<span></span></span></Link>
+      <div className="header-right">
+        <nav className="header-tabs" aria-label="Primary navigation">
+          {headerTabs.map((tab) => {
+            const isActive = pathname === tab.to;
+            return (
+              <Link
+                key={tab.to}
+                to={tab.to}
+                className={`header-tab ${isActive ? "active" : ""}`}
+              >
+                {tab.to === "/" && <Home size={13} strokeWidth={2.2} aria-hidden="true" />}
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="header-actions">
+          <Button variant="ghost" size="icon" className="header-icon" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Light mode" : "Dark mode"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun /> : <Moon />}</Button>
+          <Button variant="ghost" size="icon" className="header-icon menu-trigger" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} title="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <MoreHorizontal />}</Button>
+        </div>
       </div>
     </header>
     <div className={`menu-overlay ${open ? "menu-open" : ""}`} aria-hidden={!open}>
-      <div className="menu-inner"><div className="menu-label">EXPLORE / 07</div><nav aria-label="Main navigation">{navigation.map((item, i) => <Link key={item.href} to={item.href} tabIndex={open ? 0 : -1} className={`menu-link ${pathname === item.href ? "active" : ""}`} onClick={() => setOpen(false)}><span className="menu-index">0{i + 1}</span><span>{item.label}</span><ArrowUpRight className="menu-arrow" /></Link>)}</nav><div className="menu-bottom"><span>LET'S BUILD SOMETHING MEANINGFUL.</span><a href={`mailto:${person.email}`}>{person.email} <ArrowUpRight size={15} /></a></div></div>
+      <div className="menu-inner"><div className="menu-label">EXPLORE / {String(navigation.length).padStart(2, "0")}</div><nav aria-label="Main navigation">{navigation.map((item, i) => <Link key={item.href} to={item.href} tabIndex={open ? 0 : -1} className={`menu-link ${pathname === item.href ? "active" : ""}`} onClick={() => setOpen(false)}><span className="menu-index">0{i + 1}</span><span>{item.label}</span><ArrowUpRight className="menu-arrow" /></Link>)}</nav><div className="menu-bottom"><span>LET'S BUILD SOMETHING MEANINGFUL.</span><a href={`mailto:${person.email}`}>{person.email} <ArrowUpRight size={15} /></a></div></div>
     </div>
     <main id="main-content">{children}</main>
-    <footer className="footer"><div className="footer-top"><span className="footer-kicker">HAVE AN IDEA IN MIND?</span><a href={`mailto:${person.email}`} className="footer-cta">Let's talk <ArrowUpRight strokeWidth={1.2} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} NITYARANJAN NAYAK</span><div><a href={person.github} target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href={person.instagram} target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href={person.facebook} target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a><a href={`mailto:${person.email}`}>EMAIL ↗</a></div><span>BUILT WITH INTENTION ✳</span></div></footer>
+    <footer className="footer"><div className="footer-top"><span className="footer-kicker">HAVE AN IDEA IN MIND?</span><a href={`mailto:${person.email}`} className="footer-cta">Let's talk <ArrowUpRight strokeWidth={1.2} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JAGADEESH YADAV </span><div><a href={person.github} target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href={`mailto:${person.email}`}>EMAIL ↗</a></div><span></span></div></footer>
   </div>;
 }
 
@@ -75,7 +103,7 @@ export function NextPage({ to, label, title }: { to: (typeof navigation)[number]
 }
 
 export function SocialLinks({ className = "" }: { className?: string }) {
-  return <div className={`social-links ${className}`}><a href={person.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={19} /></a><a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={19} /></a><a href={person.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={19} /></a><a href={person.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={19} /></a><a href={`mailto:${person.email}`} aria-label="Email" title="Email"><Mail size={19} /></a></div>;
+  return <div className={`social-links ${className}`}><a href={person.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={19} /></a><a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={19} /></a><a href={`mailto:${person.email}`} aria-label="Email" title="Email"><Mail size={19} /></a></div>;
 }
 
 export { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Menu };
